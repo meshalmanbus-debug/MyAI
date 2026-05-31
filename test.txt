@@ -1,0 +1,68 @@
+55:  const [sessions, setSessions] = useState<ChatSession[]>(() => {
+60:              if (Array.isArray(parsed) && parsed.length > 0) return parsed.sort((a: ChatSession, b: ChatSession) => b.updatedAt - a.updatedAt);
+86:  const [currentSessionId, setCurrentSessionId] = useState<string>(() => {
+91:              if (Array.isArray(parsed) && parsed.length > 0) return parsed.sort((a: ChatSession, b: ChatSession) => b.updatedAt - a.updatedAt)[0].id;
+97:  const setMessages = (setter: Message[] | ((prev: Message[]) => Message[])) => {
+98:      setSessions(prevSessions => {
+99:          return prevSessions.map(sess => {
+105:                     const firstUserMsg = newMessages.find(m => m && m.isUser);
+117:  const currentSessionMessages = sessions?.find?.(s => s?.id === currentSessionId)?.messages;
+132:  useEffect(() => {
+137:  const scrollToBottom = () => {
+141:  const playSound = (type: 'beep' | 'error' | 'sent' | 'receive' | 'keypress') => {
+198:  const handleTranslate = async (message: Message) => {
+210:         setMessages(prev => prev.map(m => (m && m.id === message.id) ? { ...m, translation: 'خطأ: تم استهلاك حصة الترجمة اليومية.' } : m));
+216:        setMessages(prev => prev.map(m => (m && m.id === message.id) ? { ...m, translation: data.translatedText } : m));
+226:  const playPCM = (base64Audio: string) => {
+243:      source.onended = () => {
+265:  const handleSpeak = async (message: Message) => {
+295:        setMessages(prev => [...prev, {
+309:        setMessages(prev => prev.map(m => (m && m.id === message.id) ? { ...m, audio: data.audio } : m));
+320:  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+323:    files.forEach(file => {
+326:      reader.onload = (event) => {
+328:        setAttachments(prev => [...prev, {
+342:  const removeAttachment = (indexToRemove: number) => {
+343:    setAttachments(prev => prev.filter((_, index) => index !== indexToRemove));
+346:  const handleSend = async () => {
+362:    setMessages(prev => [...prev, userMessage]);
+378:          history: messages.slice(-20).filter(m => m).map(m => ({
+388:        setMessages(prev => [
+389:            ...prev.map(m => (m && m.id === userMessage.id) ? { ...m, status: 'error' as 'error' } : m),
+404:      setMessages(prev => prev.map(m => (m && m.id === userMessage.id) ? { ...m, status: 'delivered' as 'delivered' } : m));
+411:      const agentNames = AGENTS.map(a => a.name).concat(['النظام']);
+497:              setMessages(prev => {
+498:                  const filtered = prev.filter(m => m && !m.id.startsWith(`${streamId}-`));
+502:              setMessages(prev => {
+503:                  const filtered = prev.filter(m => m && !m.id.startsWith(`${streamId}-`));
+519:      setMessages(prev => [
+520:        ...prev.map(m => (m && m.id === userMessage.id) ? { ...m, status: 'error' as 'error' } : m),
+536:  const activeAgents = Array.from(new Set(messages.slice(-5).filter(m => m && !m.isUser && m.sender !== 'النظام').map(m => m.sender)));
+552:                onClick={() => {
+554:                   setSessions(prev => [{
+570:             {Array.isArray(sessions) && sessions.map(sess => sess && (
+573:                    onClick={() => setCurrentSessionId(sess.id)}
+583:                         onClick={(e) => {
+585:                            const newSessions = sessions.filter(s => s.id !== sess.id);
+623:                 onClick={() => setIsMuted(!isMuted)}
+634:              {messages.map(m => {
+651:                                {m.attachments.map((att, idx) => (
+654:                                        <img src={att.data} alt={att.name} className="w-full h-full object-cover opacity-80 cursor-pointer hover:opacity-100 transition-opacity" onClick={() => setSelectedImage(att.data)} />
+666:                                 img: ({node, ...props}) => (
+670:                                     onClick={() => setSelectedImage(props.src || null)}
+688:                    const agent = AGENTS.find(a => m.sender.includes(a.name));
+716:                                      onClick={() => handleTranslate(m)}
+723:                                      onClick={() => handleSpeak(m)}
+734:                                    img: ({node, ...props}) => (
+738:                                        onClick={() => setSelectedImage(props.src || null)}
+789:                  ].map((cmd, idx) => (
+792:                      onClick={() => setInput(prev => prev ? `${prev} ${cmd.text}` : cmd.text)}
+809:                         {attachments.map((att, idx) => (
+819:                                 onClick={() => removeAttachment(idx)}
+831:                             onClick={() => fileInputRef.current?.click()}
+847:                         onChange={(e) => setInput(e.target.value)}
+848:                         onKeyDown={(e) => {
+882:            {AGENTS.map(agent => {
+919:            onClick={() => setSelectedImage(null)}
+923:              onClick={() => setSelectedImage(null)}
+934:              onClick={(e) => e.stopPropagation()}

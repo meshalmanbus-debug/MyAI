@@ -1,0 +1,6 @@
+{
+  "name": "Super AI Council",
+  "description": "نظام ذكاء اصطناعي متقدم مبني على مجموعة وكلاء رقميين يناقشون الأفكار ويحلون المشاكل.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
